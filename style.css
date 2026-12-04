@@ -66,46 +66,7 @@ html.anim .zoomer.settled{animation:none;opacity:1}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:520px){.p1{top:60px;right:-50px;opacity:.35}}
 
-/* chat: side panel on desktop, bottom sheet on mobile */
-.chat-cta{display:none}
-#chat-backdrop{position:fixed;inset:0;z-index:29;background:rgba(20,3,24,.6)}
-#chat-backdrop[hidden]{display:none}
-.chat-card{display:flex;flex-direction:column;min-height:0;background:rgba(38,8,42,.6);border:1px solid rgba(255,200,87,.35);border-radius:16px;overflow:hidden}
-.chat-grab{display:none}
-.chat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 18px;background:rgba(255,200,87,.1);border-bottom:1px solid rgba(255,200,87,.3)}
-.chat-title{color:var(--text);font-weight:600;line-height:1.3}
-.chat-sub{color:var(--muted);font-size:.78rem;line-height:1.3}
-.chat-close{background:none;border:0;color:var(--teal);font-size:1.35rem;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px}
-.chat-log{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:16px;overflow-y:auto}
-.chat-msg{max-width:92%;padding:10px 13px;border-radius:14px;font-size:.9rem;line-height:1.5;color:var(--muted);background:rgba(255,200,87,.12);border:1px solid rgba(255,200,87,.3);border-bottom-left-radius:4px}
-.chat-msg.me{align-self:flex-end;background:#ffc857;border-color:#ffc857;color:#2a0b1f;border-radius:14px;border-bottom-right-radius:4px}
-.chat-links{display:flex;flex-direction:column;gap:8px;margin-top:2px}
-.chat-links .btn{font-size:.88rem;padding:10px 14px;text-align:center;word-break:break-word}
-.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,200,87,.3);background:rgba(255,200,87,.06)}
-.chat-form[hidden]{display:none}
-.chat-form input{flex:1;min-width:0;padding:10px 14px;border-radius:999px;border:1.5px solid rgba(255,200,87,.5);background:rgba(61,19,72,.9);color:var(--text);font-family:inherit;font-size:.9rem}
-.chat-form input::placeholder{color:var(--muted);opacity:.75}
-.chat-send{border:0;border-radius:999px;background:#ffc857;color:#2a0b1f;font-family:inherit;font-weight:600;font-size:.88rem;padding:0 16px;cursor:pointer}
-.chat-form input:disabled,.chat-send:disabled{opacity:.6;cursor:default}
-.chat-rail{display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:210px;padding:16px 0;border-radius:16px;border:1px solid rgba(255,200,87,.45);background:rgba(38,8,42,.6);color:var(--teal);font-family:inherit;font-size:.88rem;letter-spacing:.04em;writing-mode:vertical-rl;text-orientation:mixed;cursor:pointer}
-.chat-close:focus-visible,.chat-send:focus-visible,.chat-form input:focus-visible,.chat-links .btn:focus-visible,.chat-rail:focus-visible,#chat-open:focus-visible{outline:2px solid #fff6f0;outline-offset:3px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-@media(min-width:1180px){
- main{max-width:1340px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;align-items:start}
- main > section{grid-column:1;min-width:0}
- #chat-col{grid-column:2;grid-row:1;position:sticky;top:84px;align-self:start;display:flex;flex-direction:column}
- #chat-col .chat-card{max-height:min(560px,calc(100vh - 120px))}
- main.chat-collapsed{grid-template-columns:minmax(0,1fr) 56px}
- main.chat-collapsed #chat-col .chat-card{display:none}
- main.chat-collapsed .chat-rail{display:flex}
-}
-@media(max-width:1179.9px){
- .chat-cta{display:block}
- #chat-col{position:fixed;left:0;right:0;bottom:0;z-index:30;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}
- #chat-col.open{transform:none;visibility:visible}
- #chat-col .chat-card{height:auto;max-height:70vh;border-radius:22px 22px 0 0;border-bottom:0;background:rgba(30,7,34,.99);box-shadow:0 -24px 60px rgba(10,2,14,.6)}
- .chat-grab{display:block;width:44px;height:4px;flex:none;border-radius:999px;background:rgba(255,200,87,.5);margin:10px auto 2px;touch-action:none;cursor:grab}
-}
 
 /* availability pill */
 .avail{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;margin-top:26px;padding:9px 16px;border-radius:999px;background:rgba(255,200,87,.14);border:1px solid rgba(255,200,87,.45);color:var(--text);font-size:.9rem}
