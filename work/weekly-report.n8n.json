@@ -1,0 +1,347 @@
+{
+  "name": "Weekly sales report → WhatsApp",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "270c806d-45d5-4973-b59f-f4c20ae05bd1",
+      "name": "Every Monday 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1SalesSheetId",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Orders",
+          "mode": "name"
+        },
+        "options": {
+          "range": "A1:H1000"
+        }
+      },
+      "id": "f28a74cf-afce-453a-91ef-ab36bd8eb90f",
+      "name": "Read This Week",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -40,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1SalesSheetId",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Archive",
+          "mode": "name"
+        },
+        "options": {
+          "range": "A1:H1000"
+        }
+      },
+      "id": "6815d84e-34b0-4f0a-b87b-3811d0b106f6",
+      "name": "Read Last Week",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        180,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// This week vs last week: revenue, orders, average basket, best seller.\nconst thisWeek = $('Read This Week').all().map(i => i.json);\nconst lastWeek = $('Read Last Week').all().map(i => i.json);\n\nconst sum = rows => rows.reduce((t, r) => t + Number(r.total || 0), 0);\nconst orders = rows => rows.filter(r => r.status === 'paid').length;\n\nconst revenue = sum(thisWeek.filter(r => r.status === 'paid'));\nconst prev = sum(lastWeek.filter(r => r.status === 'paid'));\nconst paid = orders(thisWeek);\nconst avg = paid ? revenue / paid : 0;\n\nconst byProduct = {};\nfor (const r of thisWeek) {\n  if (r.status !== 'paid') continue;\n  byProduct[r.product] = (byProduct[r.product] || 0) + Number(r.total || 0);\n}\nconst top = Object.entries(byProduct).sort((a, b) => b[1] - a[1])[0] || ['—', 0];\nconst delta = prev ? ((revenue - prev) / prev) * 100 : 0;\n\nreturn [{\n  json: {\n    revenue: Math.round(revenue),\n    orders: paid,\n    average: Math.round(avg),\n    top_product: top[0],\n    top_value: Math.round(top[1]),\n    delta: Number(delta.toFixed(1)),\n    prev_revenue: Math.round(prev),\n    has_data: thisWeek.length > 0\n  }\n}];"
+      },
+      "id": "67656110-5743-4422-955a-b8364c657ec9",
+      "name": "Summarise",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.has_data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "a785e61b-3cec-455a-82c8-a4d3a5d810a7",
+      "name": "Has Data?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        620,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "m1",
+              "name": "text",
+              "type": "string",
+              "value": "=📊 تقرير الأسبوع\n\nالمبيعات: {{ $json.revenue.toLocaleString('en-US') }} جنيه\nعدد الطلبات: {{ $json.orders }}\nمتوسط الطلب: {{ $json.average }} جنيه\n\nالأكثر مبيعاً: {{ $json.top_product }} ({{ $json.top_value }} جنيه)\n\n{{ $json.delta >= 0 ? '▲' : '▼' }} {{ Math.abs($json.delta) }}% عن الأسبوع اللي فات\n\nشيت المبيعات: https://docs.google.com/spreadsheets/d/1SalesSheetId"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9dd4a37b-ca1d-4087-af1a-1c13334acad8",
+      "name": "Format Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [
+        840,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_ID }}",
+        "recipientPhoneNumber": "={{ $env.OWNER_PHONE }}",
+        "textBody": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "id": "e1182074-35a9-426d-afe7-c235c0d4677c",
+      "name": "Send WhatsApp",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        1060,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1SalesSheetId",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Reports",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "sent_at": "={{ $now.toISO() }}",
+            "revenue": "={{ $('Summarise').item.json.revenue }}",
+            "orders": "={{ $('Summarise').item.json.orders }}",
+            "delta": "={{ $('Summarise').item.json.delta }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "be0ea771-3eb7-439f-91f7-1226885b93ca",
+      "name": "Log The Send",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1280,
+        220
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "d5ae62f7-20f6-4c6f-ba30-78587d1de446",
+      "name": "Quiet Week",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        840,
+        420
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "f2c1f597-4707-4a5b-872b-1f54336b46d3",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        620,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0SHOPALERTS",
+          "mode": "id"
+        },
+        "text": "=⚠️ التقرير الأسبوعي وقع\n{{ $json.execution.error.message }}",
+        "otherOptions": {}
+      },
+      "id": "14709a13-5a88-4297-b1d2-d983a5dace4b",
+      "name": "Alert On Call",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        840,
+        560
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday 08:00": {
+      "main": [
+        [
+          {
+            "node": "Read This Week",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read This Week": {
+      "main": [
+        [
+          {
+            "node": "Read Last Week",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Last Week": {
+      "main": [
+        [
+          {
+            "node": "Summarise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarise": {
+      "main": [
+        [
+          {
+            "node": "Has Data?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Data?": {
+      "main": [
+        [
+          {
+            "node": "Format Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Quiet Week",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Message": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Log The Send",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Alert On Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "hussien-portfolio-sample",
+    "templateCredsSetupCompleted": false
+  }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MALLA Coffee Roasters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Cairo:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">MALLA</a>
+    <nav>
+      <a href="index.html#shop">Coffee</a>
+    </nav>
+    <button id="cart-open">Cart (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <main>
+    <!-- Hero: the big Arabic words come from STORE.headline in products.js.
+         The word below is the placeholder the page shows if that is empty. -->
+    <section id="intro">
+      <div class="hero-in">
+        <div class="hero-copy">
+          <div class="ar-big latin" id="headline">Café in</div>
+          <p class="sub" id="headline-latin">Roasted in Cairo, in three ways.</p>
+          <p class="sm">Whole bean coffee in 250 g bags. Espresso, filter, and one to drink Arabic style.</p>
+          <a class="btn" href="#shop">Shop the coffee</a>
+        </div>
+        <div class="arch"><img src="img/espresso.jpg" alt="Malla espresso bag" width="900" height="1085"></div>
+      </div>
+    </section>
+
+    <section id="shop">
+      <h2 class="sec" lang="ar" dir="rtl">اختار قهوتك<small>CHOOSE YOUR COFFEE</small></h2>
+      <!-- shop.js fills this list from products.js -->
+      <ul id="product-grid"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>MALLA, Cairo. Whole bean coffee, roasted in small batches.</p>
+  </footer>
+
+  <div id="overlay"></div>
+  <aside id="cart" aria-label="Cart">
+    <div id="cart-view">
+      <div class="cart-head">
+        <h2>CART</h2>
+        <button id="cart-close">Close &#10005;</button>
+      </div>
+      <ul id="cart-items"></ul>
+      <div class="cart-foot">
+        <p class="row"><span class="mono">Subtotal</span><strong id="cart-subtotal" class="price">EGP 0</strong></p>
+        <p class="mono sub">Shipping is worked out at checkout.</p>
+        <button id="checkout" class="btn">Checkout</button>
+      </div>
+    </div>
+    <div id="summary-view" hidden>
+      <div class="cart-head">
+        <h2>ORDER SUMMARY</h2>
+        <button id="summary-back">&larr; Back</button>
+      </div>
+      <ul id="summary-items"></ul>
+      <div class="cart-foot">
+        <p class="row"><span class="mono">Total</span><strong id="summary-total" class="price">EGP 0</strong></p>
+        <p class="mono sub">This is a sample store. No payment is taken and nothing is shipped.</p>
+        <button id="summary-done" class="btn">Done</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="products.js?v=5"></script>
+  <script src="cart.js?v=5"></script>
+  <script src="shop.js?v=5"></script>
+  <script>
+    // The big headline is one line in products.js: STORE.headline.
+    // Arabic in that line switches the display font to Reem Kufi by itself.
+    if (typeof STORE !== 'undefined') {
+      var h = document.getElementById('headline');
+      h.textContent = STORE.headline;
+      var isArabic = /[\u0600-\u06FF]/.test(STORE.headline);
+      h.classList.toggle('latin', !isArabic);
+      if (isArabic) { h.setAttribute('lang', 'ar'); h.setAttribute('dir', 'rtl'); }
+      document.getElementById('headline-latin').textContent = STORE.headlineLatin;
+    }
+  </script>
+</body>
+</html>

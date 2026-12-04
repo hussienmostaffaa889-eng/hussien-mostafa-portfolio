@@ -1,0 +1,162 @@
+/* MALLA store, Egyptian warm theme.
+   Cream paper, copper accents, coffee-brown blocks, gold Arabic display.
+   Colours live in one place: the CSS variables below. */
+:root {
+  --cream:  #F5EAD8;  /* page background */
+  --copper: #B4602A;  /* buttons, Arabic names, rules */
+  --coffee: #2A1710;  /* hero, footer, dark text */
+  --sand:   #E7D3B3;  /* quiet fills */
+  --gold:   #D9A441;  /* the big Arabic headline, arch frames */
+  --card:   #FFF8EC;  /* product cards, drawer */
+  --mute:   #7A5A43;  /* quiet text */
+  --shadow: 0 16px 34px rgba(42, 23, 16, .13);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+
+body { background: var(--cream); color: var(--coffee); font-family: 'Cairo', sans-serif; line-height: 1.5; display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1 0 auto; }
+
+.mono { font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.ar { font-family: 'Reem Kufi', sans-serif; font-size: 20px; color: var(--copper); line-height: 1.25; }
+.price { font-weight: 700; font-size: 18px; }
+.sub, .meta { color: var(--mute); }
+
+/* Header */
+header {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 16px 48px; border-bottom: 2px solid var(--coffee);
+  background: var(--cream); position: sticky; top: 0; z-index: 40;
+}
+.logo { font-family: 'Fraunces', serif; font-weight: 800; font-size: 28px; letter-spacing: .09em; }
+nav { display: flex; gap: 26px; font-weight: 600; font-size: 15px; }
+nav a:hover { color: var(--copper); }
+#cart-open {
+  background: var(--coffee); color: var(--cream); padding: 10px 20px; border-radius: 30px;
+  font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+}
+#cart-open:hover { background: var(--copper); }
+
+/* Hero: dark coffee block with a gold star pattern */
+#intro {
+  background-color: var(--coffee); color: var(--cream); position: relative; overflow: hidden;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 4l6.5 13.5L51 15l-2.5 14.5L56 30l-7.5.5L51 45l-14.5-2.5L30 56l-6.5-13.5L9 45l2.5-14.5L4 30l7.5-.5L9 15l14.5 2.5z' fill='none' stroke='%23D9A441' stroke-opacity='.16'/%3E%3C/svg%3E");
+}
+.hero-in { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; padding: 54px 48px; }
+.ar-big { font-family: 'Reem Kufi', sans-serif; font-weight: 700; font-size: clamp(60px, 9vw, 138px); line-height: 1.06; color: var(--gold); }
+.ar-big.latin { font-family: 'Fraunces', serif; font-weight: 800; letter-spacing: -.015em; font-size: clamp(64px, 9.5vw, 150px); line-height: .95; }
+.hero-copy .sub { font-family: 'Fraunces', serif; font-size: 28px; color: var(--cream); margin-top: 8px; }
+.hero-copy .sm { opacity: .78; margin-top: 14px; max-width: 420px; line-height: 1.65; font-size: 15px; }
+.btn { display: inline-block; background: var(--copper); color: #fff; padding: 13px 28px; border-radius: 40px; font-weight: 700; }
+.hero-copy .btn { margin-top: 26px; }
+.btn:hover { background: var(--gold); color: var(--coffee); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.wide { display: block; width: 100%; padding: 16px; margin-top: 20px; border-radius: 30px; text-align: center; }
+
+.arch {
+  justify-self: center; width: 330px; height: 420px; border-radius: 165px 165px 10px 10px; overflow: hidden;
+  border: 4px solid var(--gold); box-shadow: 0 0 0 10px var(--coffee), 0 0 0 12px var(--copper);
+}
+.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+
+/* Section heading */
+#shop { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+h2.sec { font-family: 'Reem Kufi', sans-serif; font-weight: 700; font-size: 44px; color: var(--copper); text-align: center; padding: 52px 0 4px; word-spacing: .14em; }
+h2.sec small { display: block; font-family: 'Cairo', sans-serif; font-size: 12px; letter-spacing: .34em; color: var(--coffee); font-weight: 700; margin-top: 4px; }
+
+/* Product grid: arch-shaped cards */
+#product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 30px 0 70px; }
+.card {
+  background: var(--card); border: 2px solid var(--coffee); border-radius: 200px 200px 16px 16px;
+  padding: 20px 20px 22px; text-align: center; position: relative; box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+}
+.pouchbox { display: block; height: 300px; border-radius: 180px 180px 8px 8px; overflow: hidden; background: var(--sand); margin-bottom: 14px; }
+.pouchbox img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stk {
+  position: absolute; top: 16px; right: 16px; z-index: 3; background: var(--copper); color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-radius: 20px;
+}
+.card .ar { order: 1; font-size: 34px; margin-top: 2px; }
+.card h3 { order: 2; font-family: 'Fraunces', serif; font-size: 22px; }
+.card .meta { order: 3; display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+.card h3 a:hover { color: var(--copper); }
+.row { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--copper); padding-top: 12px; margin-top: 14px; }
+.card .row { order: 4; }
+.card .btn { background: var(--coffee); color: var(--cream); padding: 8px 20px; border-radius: 22px; font-weight: 600; font-size: 14px; }
+.card .btn:hover { background: var(--copper); }
+
+/* Footer */
+footer { background: var(--coffee); color: var(--sand); text-align: center; padding: 30px 48px; font-size: 13px; letter-spacing: .06em; }
+
+/* Cart drawer: slides in when it has the class "open" */
+#overlay { position: fixed; inset: 0; background: rgba(42, 23, 16, .55); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 60; }
+#cart {
+  position: fixed; top: 0; right: 0; z-index: 61; width: 420px; max-width: 100%; height: 100vh;
+  display: flex; flex-direction: column; padding: 26px; background: var(--card);
+  border-left: 3px solid var(--coffee); transform: translateX(100%); transition: transform .3s ease;
+}
+#cart.open { transform: translateX(0); }
+#overlay.open { opacity: 1; pointer-events: auto; }
+.cart-head { display: flex; justify-content: space-between; align-items: center; }
+.cart-head h2 { font-family: 'Fraunces', serif; font-size: 26px; letter-spacing: .04em; }
+#cart-close, #summary-back { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--mute); }
+#cart-items, #summary-items { margin-top: 10px; }
+.line { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px dashed var(--copper); }
+.line .pouchbox { height: 90px; margin: 0; border-radius: 45px 45px 6px 6px; }
+.line b { font-family: 'Fraunces', serif; font-size: 19px; }
+.line .sub { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-top: 2px; }
+.qty { display: inline-flex; align-items: center; border: 2px solid var(--coffee); border-radius: 22px; margin-top: 8px; overflow: hidden; }
+.qty button, .qty span { padding: 4px 12px; font-weight: 700; }
+.qty button:hover { background: var(--sand); }
+.cart-foot { margin-top: auto; border-top: 3px solid var(--coffee); padding-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.cart-foot .row { margin: 0; border: 0; padding: 0; }
+.cart-foot .btn { width: 100%; padding: 15px; }
+.empty { padding: 28px 0; color: var(--mute); }
+#cart-view, #summary-view { display: flex; flex-direction: column; height: 100%; }
+#cart-view[hidden], #summary-view[hidden] { display: none; }
+#summary-items .row { margin: 0; padding: 14px 0; border-top: 0; border-bottom: 1px dashed var(--copper); }
+
+/* Product page */
+#product { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding: 34px 48px 70px; align-items: start; }
+.pouchbox.big { height: auto; position: relative; overflow: visible; background: var(--card); padding: 16px; border: 2px solid var(--coffee); border-radius: 200px 200px 16px 16px; box-shadow: var(--shadow); }
+.pouchbox.big img { height: 600px; width: 100%; object-fit: cover; border-radius: 190px 190px 8px 8px; }
+.pouchbox.big .stk { top: 24px; right: 24px; }
+.tape { display: none; }
+.info { padding: 6px 0; }
+.info h1 { font-family: 'Fraunces', serif; font-size: 54px; line-height: 1.05; margin: 6px 0 2px; }
+.big-ar { font-size: 32px; margin-bottom: 8px; text-align: left; }
+.desc { margin-top: 16px; line-height: 1.7; max-width: 46ch; color: #3E2A1F; }
+.facts { margin: 26px 0; border-top: 2px solid var(--coffee); }
+.facts div { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px dashed var(--copper); }
+.facts dt { color: var(--mute); }
+.facts dd { font-weight: 700; }
+.opts { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 20px; }
+.opt { border: 2px solid var(--coffee); border-radius: 24px; padding: 8px 16px; font-size: 13px; font-weight: 600; }
+.opt.on { background: var(--coffee); color: var(--cream); }
+.big-price { font-size: 26px; }
+
+/* Phone */
+@media (max-width: 760px) {
+  header { padding: 12px 18px; }
+  nav { display: none; }
+  .logo { font-size: 24px; }
+  #cart-open { padding: 9px 15px; font-size: 12px; }
+  .hero-in { grid-template-columns: 1fr; padding: 34px 20px 40px; text-align: center; }
+  .hero-copy .sm { margin-inline: auto; }
+  .ar-big { font-size: 84px; }
+  .hero-copy .sub { font-size: 22px; }
+  .arch { width: 250px; height: 320px; }
+  #shop { padding: 0 20px; }
+  h2.sec { font-size: 34px; padding-top: 38px; }
+  #product-grid { grid-template-columns: 1fr; gap: 24px; padding: 22px 0 50px; }
+  .pouchbox { height: 300px; }
+  #product { grid-template-columns: 1fr; gap: 30px; padding: 22px 20px 50px; }
+  .pouchbox.big img { height: 420px; }
+  .info h1 { font-size: 40px; }
+  .big-ar { font-size: 28px; }
+  footer { padding: 24px 20px; }
+  #cart { width: 100%; border-left: 0; }
+}
