@@ -15,6 +15,7 @@ if(zs.length){
   var zo=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){reveal(i.target);zo.unobserve(i.target)}})},{threshold:0,rootMargin:'0px 0px -10% 0px'});
   zs.forEach(function(e){zo.observe(e);e.addEventListener('animationend',function(){if(this.className.indexOf('settled')<0)this.className+=' settled'})});
   document.documentElement.setAttribute('data-zoom-ready','1');
+  var de=document.documentElement;if((' '+de.className+' ').indexOf(' anim ')<0){for(var k=0;k<zs.length;k++){var q=zs[k].getBoundingClientRect();if(q.top<innerHeight&&q.bottom>0&&zs[k].className.indexOf('zoomed')<0)zs[k].className+=' zoomed settled'}de.className+=' anim'}
   var check=function(){for(var i=0;i<zs.length;i++){var e=zs[i];if(e.className.indexOf('zoomed')<0){var r=e.getBoundingClientRect();if(r.top<innerHeight*.9&&r.bottom>0){reveal(e);zo.unobserve(e)}}}};
   addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
   setTimeout(check,1200);
