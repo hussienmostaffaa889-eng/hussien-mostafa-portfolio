@@ -160,3 +160,34 @@ footer { background: var(--coffee); color: var(--sand); text-align: center; padd
   footer { padding: 24px 20px; }
   #cart { width: 100%; border-left: 0; }
 }
+
+/* Checkout: the details we need to record an order, inside the existing drawer */
+#summary-view { overflow-y: auto; }
+.order-form { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.order-form > .mono { margin-bottom: 2px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field > span { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-weight: 700; }
+.field input, .field textarea {
+  font: inherit; font-size: 15px; color: var(--coffee); background: var(--cream);
+  border: 2px solid var(--coffee); border-radius: 12px; padding: 9px 12px; width: 100%; resize: vertical;
+}
+.field input:focus, .field textarea:focus { outline: 3px solid var(--gold); outline-offset: 1px; }
+.form-error { color: #A2321B; font-size: 13px; font-weight: 600; line-height: 1.45; }
+
+/* Confirmation page */
+#order { max-width: 720px; margin: 0 auto; padding: 46px 24px 80px; }
+.order-no { font-family: 'Fraunces', serif; font-size: clamp(38px, 7vw, 58px); line-height: 1.05; margin: 6px 0 8px; }
+.order-state { font-size: 17px; color: #3E2A1F; }
+.order-state.bad { color: #A2321B; }
+#order-lines { margin-top: 26px; border-top: 2px solid var(--coffee); }
+.order-line { display: flex; justify-content: space-between; gap: 14px; padding: 13px 0; border-bottom: 1px dashed var(--copper); }
+.order-total { border-top: 3px solid var(--coffee); border-bottom: 0; border-left: 0; border-right: 0; padding-top: 14px; margin-top: 0; }
+#order-meta { margin-top: 8px; }
+.order-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.btn.ghost { background: transparent; color: var(--coffee); border: 2px solid var(--coffee); }
+.btn.ghost:hover { background: var(--coffee); color: var(--cream); }
+.order-note { margin-top: 20px; line-height: 1.7; }
+
+@media (max-width: 620px) {
+  .order-actions .btn { width: 100%; text-align: center; }
+}
