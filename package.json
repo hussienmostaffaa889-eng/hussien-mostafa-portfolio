@@ -1,0 +1,9 @@
+{
+  "name": "malla-store",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MALLA coffee store: static shop plus serverless orders API and Postgres.",
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}
