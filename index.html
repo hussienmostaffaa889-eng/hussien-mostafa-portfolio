@@ -6,7 +6,7 @@
 <title>Hussien Mostafa | Web, AI Automation &amp; Design</title>
 <meta name="description" content="Hussien Mostafa: web, AI automation and design. Clean websites, n8n automations and visuals that save businesses time.">
 <meta name="theme-color" content="#3d1348">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=30">
 <script>
 (function(){var d=document.documentElement;
 if(!('IntersectionObserver' in window))return;
@@ -28,7 +28,7 @@ setTimeout(function(){if(!d.getAttribute('data-zoom-ready'))d.className=d.classN
   <nav>
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
-    <a href="#build">Services</a>
+    <a href="#build">What I can build</a>
     <a href="#work">Work</a>
     <a href="#web">Web</a>
     <a href="#contact">Contact</a>
@@ -39,13 +39,13 @@ setTimeout(function(){if(!d.getAttribute('data-zoom-ready'))d.className=d.classN
   <section class="hero">
     <p class="eyebrow">Web, AI Automation &amp; Design</p>
     <h1>Hussien Mostafa</h1>
-    <p class="lead">I build clean websites, design visuals that sell, and create AI automations that save businesses time.</p>
+    <p class="lead">I build clean websites, design brand visuals, and create AI automations that take repetitive work off a team.</p>
     <div class="cta">
       <a class="btn primary" href="#contact">Get in touch</a>
       <a class="btn" href="/Hussien-Mostafa-CV.pdf" download>Download CV</a>
       <a class="btn" href="#build">What I can build</a>
     </div>
-    <p class="avail" id="avail"><span class="dot" aria-hidden="true"></span><span id="avail-text">Available for a new project from December</span></p>
+    <p class="avail" id="avail"><span class="dot" aria-hidden="true"></span><span id="avail-text">Open to new roles</span></p>
   </section>
 
   <section id="about" class="reveal">
@@ -208,6 +208,41 @@ setTimeout(function(){if(!d.getAttribute('data-zoom-ready'))d.className=d.classN
         <div>
           <p class="case-label">Result</p>
           <p>A 1080 by 1350 video of the whole range. Because the pouches are flat artwork, the range can be re-coloured for a new roast.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="project zoomer">
+      <div class="project-head">
+        <h3>MALLA Shop &middot; Ordering app with admin</h3>
+      </div>
+      <p>A coffee shop&rsquo;s ordering app, built end to end: a customer places an order, it is saved to a Postgres database and gets an order number, and the owner manages every order from an admin page.</p>
+      <div class="work-grid work-grid-mixed">
+        <figure>
+          <img src="work/malla-app-confirmation.png" alt="MALLA order confirmation page showing order number ML-0001, the order line and total, and the text We have your order" width="1440" height="950" loading="lazy">
+          <figcaption>Order confirmation</figcaption>
+        </figure>
+        <figure>
+          <img src="work/malla-app-checkout.png" alt="MALLA checkout form on a phone: order summary with one Espresso, whole bean, EGP 280, fields for name, phone, delivery address and notes, a Place order button and a note that no payment is taken" width="420" height="950" loading="lazy">
+          <figcaption>Checkout</figcaption>
+        </figure>
+        <figure>
+          <img src="work/malla-app-admin.png" alt="MALLA admin Orders page: filters for All, New, Confirmed and Delivered, and one order card with a Confirmed status and buttons to change it" width="1280" height="720" loading="lazy">
+          <figcaption>Admin orders list</figcaption>
+        </figure>
+      </div>
+      <div class="case">
+        <div>
+          <p class="case-label">Problem</p>
+          <p>A shop that confirms orders by phone or WhatsApp still needs one reliable record of what was ordered, where it goes and where each order stands.</p>
+        </div>
+        <div>
+          <p class="case-label">What I did</p>
+          <p>Built the order flow and the admin. A checkout form takes the name, phone, delivery address and notes, and saves the order to a Postgres database through a shop API. The customer gets an order number such as ML-0001 on a confirmation page. An admin page lists the orders, filters them by New, Confirmed or Delivered, and changes an order&rsquo;s status.</p>
+        </div>
+        <div>
+          <p class="case-label">Result</p>
+          <p>A working path from basket to saved order, with the data in a real database instead of a message thread. The screenshots show a test order. No payment is taken online: the shop confirms each order by phone or WhatsApp.</p>
         </div>
       </div>
     </article>
