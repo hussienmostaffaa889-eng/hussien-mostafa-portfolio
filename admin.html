@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Orders | MALLA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Cairo:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shop/style.css?v=6">
+  <link rel="stylesheet" href="/admin.css?v=1">
+</head>
+<body class="admin">
+
+  <header>
+    <a href="/shop/" class="logo">MALLA</a>
+    <nav>
+      <span class="mono">Orders</span>
+    </nav>
+    <a class="mono quiet" href="/">Back to the site</a>
+  </header>
+
+  <main>
+    <section id="login-card" hidden>
+      <h1>Staff sign in</h1>
+      <p class="sub">Orders are behind a password. This page is not linked from the shop.</p>
+      <form id="login-form" novalidate>
+        <label class="field">
+          <span>Password</span>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </label>
+        <p class="form-error" id="login-error" hidden></p>
+        <button class="btn wide" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="orders-panel" hidden>
+      <div class="admin-bar">
+        <h1>Orders</h1>
+        <div class="tabs" id="tabs">
+          <button class="tab on" data-filter="all">All</button>
+          <button class="tab" data-filter="new">New</button>
+          <button class="tab" data-filter="confirmed">Confirmed</button>
+          <button class="tab" data-filter="delivered">Delivered</button>
+        </div>
+        <div class="admin-actions">
+          <button class="btn small" id="refresh">Refresh</button>
+          <button class="mono quiet" id="signout">Sign out</button>
+        </div>
+      </div>
+      <p class="mono sub" id="admin-summary">Loading orders&hellip;</p>
+      <ul id="order-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>MALLA orders. Stored in Postgres, read through the shop API.</p>
+  </footer>
+
+  <script src="/admin.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Your order | MALLA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Cairo:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">MALLA</a>
+    <nav>
+      <a href="index.html#shop">Coffee</a>
+    </nav>
+    <span class="mono">Order</span>
+  </header>
+
+  <main>
+    <section id="order">
+      <p class="mono sub">Your order</p>
+      <h1 class="order-no" id="order-number">&mdash;</h1>
+      <p class="order-state" id="order-state">Reading your order&hellip;</p>
+
+      <ul id="order-lines"></ul>
+      <p class="row order-total"><span class="mono">Total</span><strong class="price" id="order-total"></strong></p>
+      <p class="mono sub" id="order-meta"></p>
+
+      <div class="order-actions">
+        <a class="btn" href="index.html">Back to the shop</a>
+        <a class="btn ghost" id="order-whatsapp" href="https://wa.me/201003629275" target="_blank" rel="noopener">Message us on WhatsApp</a>
+      </div>
+      <p class="mono sub order-note">No payment was taken. We confirm every order by phone or WhatsApp before it ships.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>MALLA, Cairo. Whole bean coffee, roasted in small batches.</p>
+  </footer>
+
+  <script src="order.js?v=1"></script>
+</body>
+</html>
