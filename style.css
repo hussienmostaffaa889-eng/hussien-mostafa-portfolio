@@ -133,3 +133,5 @@ html.work-open{overflow:hidden}
 .work-grid-mixed{align-items:start}
 @media(min-width:700px){#contact .cta{display:grid;grid-template-columns:repeat(3,1fr)}#contact .cta .btn{text-align:center}}
 @media(max-width:400px){.nav{padding:14px 4vw}.nav nav{gap:8px}.nav nav a{font-size:.74rem}}
+@media(min-width:900px){#work .work-index{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:561px) and (max-width:899px){#work .work-index{grid-template-columns:repeat(2,1fr)}#work .work-index .work-card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
