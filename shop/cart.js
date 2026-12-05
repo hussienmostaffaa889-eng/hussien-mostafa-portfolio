@@ -96,7 +96,44 @@ function showSummary() {
   showView('summary');
 }
 
-// 7. Listen for clicks
+// 7. Place the order. The server prices the cart from its own copy of the list,
+// saves the order, and sends back the order number plus a private token.
+async function placeOrder() {
+  const button = $('#place-order');
+  const errorBox = $('#order-error');
+  errorBox.hidden = true;
+
+  if (!$('#order-form').reportValidity()) return;
+
+  button.disabled = true;
+  button.textContent = 'Placing order...';
+  try {
+    const response = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        items: cart.map((line) => ({ id: line.id, grind: line.grind, qty: line.qty })),
+        name: $('#order-name').value,
+        phone: $('#order-phone').value,
+        address: $('#order-address').value,
+        notes: $('#order-notes').value
+      })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || 'We could not place the order. Please try again.');
+
+    cart = [];
+    save();
+    location.href = 'order.html?no=' + encodeURIComponent(data.order_number) + '&t=' + encodeURIComponent(data.token);
+  } catch (err) {
+    errorBox.textContent = err.message;
+    errorBox.hidden = false;
+    button.disabled = false;
+    button.textContent = 'Place order';
+  }
+}
+
+// 8. Listen for clicks
 document.addEventListener('click', (e) => {
   const change = e.target.closest('[data-change]');
   if (change) return changeQty(Number(change.dataset.index), Number(change.dataset.change));
@@ -104,11 +141,7 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('#cart-close') || e.target.id === 'overlay') return closeCart();
   if (e.target.closest('#checkout')) return showSummary();
   if (e.target.closest('#summary-back')) return showView('cart');
-  if (e.target.closest('#summary-done')) {
-    cart = [];
-    save();
-    closeCart();
-  }
+  if (e.target.closest('#place-order')) return placeOrder();
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeCart();

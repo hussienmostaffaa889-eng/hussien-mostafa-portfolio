@@ -70,3 +70,9 @@ const money = (n) => 'EGP ' + n;
 function bagImg(p, eager) {
   return `<img src="${p.img}" alt="${p.name} coffee, 250 g bag" width="900" height="1085" style="object-position:${p.pos || '50% 45%'}"${eager ? '' : ' loading="lazy"'}>`;
 }
+
+// The same list is read by the server: the API prices every order from here,
+// never from what the browser says. (In the browser `module` does not exist.)
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { STORE, PRODUCTS, GRINDS, findProduct, money };
+}

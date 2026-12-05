@@ -6,7 +6,7 @@
   <title>Product | MALLA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Cairo:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -47,16 +47,24 @@
         <button id="summary-back">&larr; Back</button>
       </div>
       <ul id="summary-items"></ul>
+      <form id="order-form" class="order-form" novalidate>
+        <p class="mono sub">Your details</p>
+        <label class="field"><span>Name</span><input id="order-name" name="name" autocomplete="name" required></label>
+        <label class="field"><span>Phone (WhatsApp)</span><input id="order-phone" name="phone" type="tel" autocomplete="tel" required></label>
+        <label class="field"><span>Delivery address</span><input id="order-address" name="address" autocomplete="street-address" required></label>
+        <label class="field"><span>Notes (optional)</span><textarea id="order-notes" name="notes" rows="2"></textarea></label>
+      </form>
       <div class="cart-foot">
         <p class="row"><span class="mono">Total</span><strong id="summary-total" class="price">EGP 0</strong></p>
-        <p class="mono sub">This is a sample store. No payment is taken and nothing is shipped.</p>
-        <button id="summary-done" class="btn">Done</button>
+        <p class="form-error" id="order-error" hidden></p>
+        <button id="place-order" class="btn">Place order</button>
+        <p class="mono sub">No payment is taken here. We confirm your order by phone or WhatsApp.</p>
       </div>
     </div>
   </aside>
 
-  <script src="products.js?v=5"></script>
-  <script src="cart.js?v=5"></script>
+  <script src="products.js?v=6"></script>
+  <script src="cart.js?v=6"></script>
   <script src="product.js?v=5"></script>
 </body>
 </html>
